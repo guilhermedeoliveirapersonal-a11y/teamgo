@@ -1,6 +1,6 @@
 // Guarda só a página (página, ponte, ícones e manifesto) pra o app abrir rápido e mostrar a tela "Sem internet" sem sinal.
 // O código das telas e os dados vêm do Google pela porta de dados (a página guarda a última cópia das telas no celular).
-var VERSAO = 'tg-casca-10';
+var VERSAO = 'tg-casca-11';
 var ARQUIVOS = ['./', 'index.html', '../ponte.js', '../instalar.js', 'manifest.webmanifest', 'icones/icone-192.png', 'icones/icone-512.png', 'icones/apple-180.png', 'icones/favicon-32.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSAO).then(function (c) { return c.addAll(ARQUIVOS); }).then(function () { return self.skipWaiting(); }));
@@ -22,5 +22,29 @@ self.addEventListener('fetch', function (e) {
     return r;
   }).catch(function () {
     return caches.match(e.request, { ignoreSearch: true }).then(function (r) { return r || caches.match('index.html'); });
+  }));
+});
+
+// v130: aviso no celular. O toque chega vazio; aqui perguntamos ao servidor o que escrever (mesma porta de dados do app) e mostramos.
+var PORTA = 'https://script.google.com/macros/s/AKfycbx0Nq7NgEz5-_1kDIpmm-yf4k_HPLKCGJ4eCAELk3SKQgDJ-_yGpruULFlOK1RsEPi9/exec'; // igual ao APP do ponte.js
+function codigoDoAluno() { return caches.open('tg-push').then(function (c) { return c.match('cod'); }).then(function (r) { return r ? r.text() : ''; }).catch(function () { return ''; }); }
+self.addEventListener('push', function (e) {
+  e.waitUntil(codigoDoAluno().then(function (cod) {
+    var padrao = { t: 'TEAM GO!', c: 'Tem novidade pra você no app.', a: '' };
+    if (!cod) return padrao;
+    return fetch(PORTA, { method: 'POST', body: JSON.stringify({ f: 'alunoPushAviso', a: [cod] }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, credentials: 'omit', cache: 'no-store' })
+      .then(function (r) { return r.json(); }).then(function (j) { return j && j.ok && j.r && j.r.t ? j.r : padrao; }).catch(function () { return padrao; });
+  }).then(function (m) {
+    return self.registration.showNotification(m.t, { body: m.c, icon: 'icones/icone-192.png', badge: 'icones/favicon-32.png', tag: 'tg-aviso', data: { a: m.a } });
+  }));
+});
+self.addEventListener('notificationclick', function (e) {
+  e.notification.close();
+  e.waitUntil(codigoDoAluno().then(function (cod) {
+    var url = self.registration.scope + (cod ? '?a=' + encodeURIComponent(cod) : '');
+    return self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (cs) {
+      for (var i = 0; i < cs.length; i++) if (cs[i].url.indexOf(self.registration.scope) === 0 && 'focus' in cs[i]) return cs[i].focus();
+      return self.clients.openWindow(url);
+    });
   }));
 });
