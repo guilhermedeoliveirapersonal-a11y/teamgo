@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Horários disponíveis · TEAM GO!</title>
+<meta name="description" content="Horários livres para treino personalizado com Guilherme de Oliveira, TEAM GO!">
+<meta name="theme-color" content="#111111">
+<link rel="canonical" href="https://guilhermedeoliveirapersonal-a11y.github.io/teamgo/horarios/">
+<link rel="icon" type="image/png" sizes="32x32" href="../app/icones/favicon-32.png">
+<link rel="apple-touch-icon" href="../app/icones/apple-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0A0707;color:#FBEBD3;font:500 16px/1.5 Montserrat,sans-serif;padding:env(safe-area-inset-top,0) 16px 40px}
+main{max-width:640px;margin:0 auto;padding-top:28px}
+img.lg{display:block;margin:0 auto 14px;height:64px}
+h1{font:900 clamp(40px,11vw,68px)/1 'Big Shoulders Display',sans-serif;text-transform:uppercase;text-align:center;margin:0 0 8px}h1 span{color:#F4001A;display:block}
+.sub{text-align:center;color:#B8ACA9;margin:0 0 22px}
+.dia{display:flex;gap:12px;align-items:center;background:#130F0F;border:1px solid #2A2020;border-radius:14px;padding:12px 14px;margin:0 0 10px;min-height:56px}
+.dia b{font:900 30px/1 'Big Shoulders Display',sans-serif;color:#F4001A;min-width:64px;flex-shrink:0;text-transform:uppercase}
+.hs{display:flex;flex-wrap:wrap;gap:8px}.h{background:linear-gradient(#D5001A,#9A0012);color:#fff;font-weight:700;border-radius:8px;padding:8px 12px;font-size:15px}
+.vz{color:#8F8280;font-size:14px}
+.nota{background:#130F0F;border-left:3px solid #F4001A;border-radius:8px;padding:10px 14px;margin:14px 0}
+a.bt{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:20px;background:#F4001A;color:#fff;border-radius:14px;font-weight:700;text-decoration:none;text-align:center;padding:0 16px}
+.rod{text-align:center;color:#8F8280;font-size:13px;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+<img class="lg" src="../site/img/brasao.svg" alt="TEAM GO!">
+<h1>Horários <span>disponíveis</span></h1>
+<p class="sub">Treino personalizado com o Gui</p>
+<div id="q"><p class="sub">Carregando…</p></div>
+<a class="bt" id="wa" href="https://wa.me/5565993497692?text=Oi%2C%20Gui!%20Vi%20os%20hor%C3%A1rios%20no%20site%20e%20quero%20treinar." rel="noopener">Falar com o Gui no WhatsApp</a>
+<p class="rod">Guilherme de Oliveira · CREF 007435-G/MT<br><a href="../" style="color:#B8ACA9">teamgo</a></p>
+</main>
+<script>
+(function () {
+  var APP = 'https://script.google.com/macros/s/AKfycbx0Nq7NgEz5-_1kDIpmm-yf4k_HPLKCGJ4eCAELk3SKQgDJ-_yGpruULFlOK1RsEPi9/exec';
+  var DIAS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'], q = document.getElementById('q');
+  function e(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pinta(r) {
+    if (!r || !r.ligado) { q.innerHTML = '<p class="sub">Os horários estão sendo atualizados. Chame o Gui no WhatsApp que ele te diz as horas livres.</p>'; return; }
+    var h = '';
+    [1, 2, 3, 4, 5, 6, 0].forEach(function (d) {
+      var f = (r.l && r.l[d]) || [];
+      if (d === 0 && !f.length) return;
+      h += '<div class="dia"><b>' + DIAS[d] + '</b><div class="hs">' + (f.length ? f.map(function (x) { return '<span class="h">' + x[0] + 'h às ' + x[1] + 'h</span>'; }).join('') : '<span class="vz">sem vagas</span>') + '</div></div>';
+    });
+    if (r.nota) h += '<p class="nota">' + e(r.nota) + '</p>';
+    q.innerHTML = h;
+  }
+  if (!window.fetch) { pinta(null); return; }
+  fetch(APP, { method: 'POST', body: JSON.stringify({ f: 'horariosSite', a: [] }), credentials: 'omit' }).then(function (x) { return x.json(); })
+    .then(function (j) { pinta(j && j.ok ? j.r : null); }).catch(function () { pinta(null); });
+})();
+</script>
+</body>
+</html>
