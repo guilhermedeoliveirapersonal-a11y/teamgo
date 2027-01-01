@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://guilhermedeoliveirapersonal-a11y.github.io/teamgo/</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://guilhermedeoliveirapersonal-a11y.github.io/teamgo/aluno/</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://guilhermedeoliveirapersonal-a11y.github.io/teamgo/privacidade/</loc><changefreq>yearly</changefreq></url>
-  <url><loc>https://guilhermedeoliveirapersonal-a11y.github.io/teamgo/horarios/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://guilhermedeoliveirapersonal-a11y.github.io/teamgo/termos/</loc><changefreq>yearly</changefreq></url>
+  <url><loc>https://guilhermedeoliveirapersonal-a11y.github.io/teamgo/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq></url>
+  <url><loc>https://guilhermedeoliveirapersonal-a11y.github.io/teamgo/aluno/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq></url>
+  <url><loc>https://guilhermedeoliveirapersonal-a11y.github.io/teamgo/privacidade/</loc><lastmod>2027-01-01</lastmod><changefreq>yearly</changefreq></url>
+  <url><loc>https://guilhermedeoliveirapersonal-a11y.github.io/teamgo/horarios/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://guilhermedeoliveirapersonal-a11y.github.io/teamgo/termos/</loc><lastmod>2027-01-01</lastmod><changefreq>yearly</changefreq></url>
 </urlset>
